@@ -2,4 +2,131 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ===========================
+   Base Layer - Global resets and defaults
+   =========================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
+  body {
+    @apply bg-black text-white antialiased;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  /* Focus visible styles for keyboard navigation */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-red-500;
+  }
+
+  /* Remove focus outline for mouse users */
+  *:focus:not(:focus-visible) {
+    @apply outline-none;
+  }
+}
+
+/* ===========================
+   Components Layer - Reusable patterns
+   =========================== */
+@layer components {
+  /* Hide scrollbar for movie lists */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Line clamp utilities */
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Skip to content link for screen readers */
+  .skip-link {
+    @apply absolute -top-10 left-0 bg-red-600 text-white px-4 py-2 z-[100] transition-all;
+  }
+  .skip-link:focus {
+    @apply top-0;
+  }
+}
+
+/* ===========================
+   Utilities Layer - Custom utilities
+   =========================== */
+@layer utilities {
+  /* Smooth transitions for interactive elements */
+  .transition-default {
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  /* Gradient overlay for hero sections */
+  .gradient-overlay-bottom {
+    background: linear-gradient(
+      to top,
+      rgb(17, 24, 39) 0%,
+      rgba(17, 24, 39, 0.7) 50%,
+      transparent 100%
+    );
+  }
+
+  .gradient-overlay-left {
+    background: linear-gradient(
+      to right,
+      rgba(17, 24, 39, 0.9) 0%,
+      transparent 100%
+    );
+  }
+}
+
+/* ===========================
+   Responsive text sizing
+   =========================== */
+@media (max-width: 639px) {
+  .responsive-heading {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+}
+
+/* ===========================
+   Reduced motion preference
+   =========================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===========================
+   High contrast mode support
+   =========================== */
+@media (prefers-contrast: high) {
+  .bg-opacity-80,
+  .bg-opacity-85,
+  .bg-opacity-90 {
+    --tw-bg-opacity: 1 !important;
+  }
+}
